@@ -1,0 +1,53 @@
+p2: Кількість рядків зазвичай збільшується тому що при інері ми беремо пари, а при лефт чи райт беремо значення з лівої або правої таблиці не опираючись на правило пар. Але в нашому випадку кількість рядків не змінилась, це говорить про те що всі значення мають зв'язок 
+
+p1-p2 query:
+SELECT COUNT(*) AS total_row
+
+FROM order_details
+INNER JOIN orders ON order_details.order_id = orders.id
+LEFT JOIN products ON order_details.product_id = products.id
+
+RIGHT JOIN customers ON orders.customer_id = customers.id
+RIGHT JOIN employees ON orders.employee_id = employees.employee_id
+RIGHT JOIN shippers ON orders.shipper_id = shippers.id
+
+INNER JOIN suppliers ON products.supplier_id = suppliers.id
+INNER JOIN categories ON products.category_id = categories.id;
+
+--------------------------------------------------------------------------- P3
+SELECT COUNT(*) AS total_row
+
+FROM order_details
+INNER JOIN orders ON order_details.order_id = orders.id
+LEFT JOIN products ON order_details.product_id = products.id
+
+RIGHT JOIN customers ON orders.customer_id = customers.id
+RIGHT JOIN employees ON orders.employee_id = employees.employee_id
+RIGHT JOIN shippers ON orders.shipper_id = shippers.id
+
+INNER JOIN suppliers ON products.supplier_id = suppliers.id
+INNER JOIN categories ON products.category_id = categories.id
+
+WHERE employees.employee_id > 3 AND employees.employee_id <= 10
+
+--------------------------------------------------------------------------- P4
+SELECT COUNT(*) AS total_row, AVG(order_details.quantity) AS average
+
+FROM order_details
+INNER JOIN orders ON order_details.order_id = orders.id
+INNER JOIN products ON order_details.product_id = products.id
+
+INNER JOIN customers ON orders.customer_id = customers.id
+INNER JOIN employees ON orders.employee_id = employees.employee_id
+INNER JOIN shippers ON orders.shipper_id = shippers.id
+
+INNER JOIN suppliers ON products.supplier_id = suppliers.id
+INNER JOIN categories ON products.category_id = categories.id
+
+GROUP BY categories.name
+-- P5
+HAVING average > 21
+-- P6
+ORDER BY total_row DESC
+-- P7
+LIMIT 4 OFFSET 1

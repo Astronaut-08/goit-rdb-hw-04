@@ -1,0 +1,26 @@
+INSERT INTO authors(author_name)
+VALUES ('ivan'), ('volodymyr');
+
+INSERT INTO genres(genre_name)
+VALUES ('comedy'), ('horror');
+
+INSERT INTO books(title, publication_year, author_id, genre_id)
+VALUES 
+	('First', 2010, 1, 2),
+    ('Second', 2012, 2, 1);
+
+INSERT INTO users(username, email)
+VALUES 
+	('stepan', 's@gmail.com'), 
+    ('ostap', 'o@gmail.com');
+
+INSERT INTO borrowed_books(book_id, user_id, borrow_date, return_date)
+VALUES 
+	(1, 2, '2026-02-01', '2026-02-10'),
+    (2, 1, '2026-02-11', '2026-02-25');
+    
+SELECT * FROM authors;
+SELECT * FROM genres;
+SELECT * FROM books;
+SELECT * FROM users;
+SELECT * FROM borrowed_books;
